@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Google AI Studio App</title>
+    <script>
+      // Shim global and protect fetch from being overwritten by polyfills
+      (function() {
+        if (typeof global === 'undefined') {
+          window.global = new Proxy(window, {
+            set: function(target, prop, value) {
+              if (prop === 'fetch') return true;
+              target[prop] = value;
+              return true;
+            },
+            get: function(target, prop) {
+              const val = target[prop];
+              if (typeof val === 'function') return val.bind(target);
+              return val;
+            }
+          });
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
